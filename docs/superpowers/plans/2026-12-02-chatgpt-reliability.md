@@ -15,7 +15,7 @@ Keep the shared standard-library Python engine and existing profile/history form
 - [x] Delivery: add failing CLI tests for partial delivery, saved-vs-download, changed files and protected inputs; implement a small artifact manifest checker and wire setup/run instructions and packaging.
 - [x] Dates: add failing tests for mislabeled evaluation, wrong ages and host timestamps; update renderer/schema/verifier and regenerate shared-template legacy exports.
 - [x] Guidance/evidence: add the observed inference failures as examples/evaluation; record the 2.0.0 ChatGPT baseline and current status. Run full tests, formatting, workflow drift and dependency audit.
-- [ ] Review, package, update the existing PR and plugin preserving identity/audience, then test 2.0.1 in a fresh ChatGPT conversation. Publish final observed results and links.
+- [x] Review, package, update the existing PR and plugin preserving identity/audience, then test 2.0.1 in a fresh ChatGPT conversation. Publish final observed results and links.
 
 ## Review focus
 
@@ -36,3 +36,7 @@ old saved cards must still render. Tests cover these boundaries.
 - Full-suite collection initially encountered old inaccessible scratch directories owned by a different Windows execution account. Run the complete tests/ suite with a new external temporary directory and disabled cache. No tests are excluded from tests/.
 - Dependency audit: no known vulnerabilities. Lint and export drift pass; final formatting/full suite and installed-host retest follow.
 - Final local suite: 237 passed, 1 Windows symlink-permission skip in 69.84s. Lint/format and legacy drift passed. Fresh reviewer confirmed all four Important findings resolved. Installed-host retest remains next.
+- Release: version 2.0.1 updated in the existing private workspace plugin; identity/audience preserved and 17 key installed files read back without differences. Source tree c260d34677423d74939a41069c7f19ee8aed9c8f matches the reviewed local commit and remote PR source commit 897da817c390a88a15dd588b966d16de3d9b98c7.
+- Installed ChatGPT retest: PASS in 6m 55s using 11 fresh contexts. Five shown, none held; one repair per full-card judge, fresh critics PASS, no tier changes. Grounding pressure had no initial unsupported personal claims or repairs. Date/history/HTML, setup, dedupe, restore and synthetic delivery checks passed.
+- Follow-up delivery-only retry: PASS in 59s, no research/profile activation/build/export/history writes. Card, bundle, history, original manifest and earlier evidence hashes unchanged. Actual card preview visually checked; persistent upload blocked by host authentication and saved-device evidence unconfirmed.
+- PR description rewritten around the complete OpenAI port and 2.0.1 behavior, test evidence and limits; remains draft/unmerged. Final repository evidence is newer than the packaged acceptance snapshot. No code or plugin behavior changed after the verified package.

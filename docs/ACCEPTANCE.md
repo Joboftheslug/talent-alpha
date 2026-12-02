@@ -12,7 +12,7 @@ validation are not end-to-end host acceptance.
 | Portable archive extracted into a path containing spaces | PASS: deterministic demo and capability discovery |
 | Codex fresh-agent fictional pipeline | PASS: five fresh contexts, both critics PASS, checked build and repeat dedupe passed; see docs/verification/2026-12-02-openai.md |
 | ChatGPT 2.0.0 installed-host fixture and setup | PASS: actual independent agents, checked card preview, repeat dedupe and export/restore; date and delivery limits recorded in docs/verification/2026-12-02-chatgpt.md |
-| ChatGPT 2.0.1 installed-host follow-up | Retest after update; see the current repository verification record for the result |
+| ChatGPT 2.0.1 installed-host follow-up | PASS: 11 fresh contexts, checked card/date verification, setup, exact restore, grounding pressure and unchanged-file delivery retry; persistent upload blocked, durable saving unconfirmed; see docs/verification/2026-12-02-chatgpt.md |
 | Live-news research and production role targeting | UNVERIFIED: frozen examples do not test current source retrieval |
 | Scheduled cross-session runs and delivery | UNVERIFIED: outside this on-demand port |
 | Legacy n8n account/provider migration | NOT PART OF THIS PORT; exports retained with regression checks |
