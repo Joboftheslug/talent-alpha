@@ -15,10 +15,9 @@ you'd rather read it up front.
 > produces a full card with nothing else set up. Come back here when you're ready
 > to run it for real.
 
-> **Don't want to run n8n at all?** The same pipeline runs on demand inside
-> Claude Code or Cowork: install this plugin and say "run talent alpha." See
-> the repository README for that path; this page is only for the standalone
-> n8n workflow.
+> **For the maintained OpenAI edition:** use [ChatGPT/Codex installation](INSTALL.md).
+> This archived guide describes the original n8n/Anthropic integration. The current
+> OpenAI package is not a Claude Code or Cowork installation package.
 
 ## 1. Import the workflow
 

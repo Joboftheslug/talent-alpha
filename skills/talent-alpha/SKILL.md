@@ -168,7 +168,7 @@ The checked build is the only production publishing path.
 If the user explicitly requests a sourcing handoff file, add `--sourcing-handoff`.
 Deliver the file alongside the card; null targets means no S/A signal qualified.
 External sourcing, messaging and scheduling are separate user-authorized tasks.
-The retained integrations in `docs/sourcing-handoff.md` are legacy reference.
+The retained integrations at https://github.com/Joboftheslug/talent-alpha-openai/blob/main/docs/sourcing-handoff.md are legacy reference, outside this package.
 
 ## 6. Deliver and preserve continuity
 

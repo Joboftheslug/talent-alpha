@@ -1,11 +1,11 @@
 # Issue tracker: GitHub
 
-Issues and specifications live in GitHub Issues for `Joboftheslug/talent-alpha`:
-https://github.com/Joboftheslug/talent-alpha/issues
+Issues and specifications live in GitHub Issues for `Joboftheslug/talent-alpha-openai`:
+https://github.com/Joboftheslug/talent-alpha-openai/issues
 
 ## Conventions
 
-- Use the connected GitHub tools when they support the operation. Otherwise use an authenticated `gh` CLI and explicitly target `Joboftheslug/talent-alpha` with `--repo`.
+- Use the connected GitHub tools when they support the operation. Otherwise use an authenticated `gh` CLI and explicitly target `Joboftheslug/talent-alpha-openai` with `--repo`.
 - Read an issue's title, body, labels and comments before working on it.
 - Create one issue per actionable ticket. Link related specifications, parent issues and dependencies.
 - Use native sub-issues and issue dependencies when available. Otherwise put `Part of #<parent>` and `Blocked by: #<number>, #<number>` near the top of the issue body and list children in the parent issue.

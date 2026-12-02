@@ -27,4 +27,4 @@ that a particular person is available.
 
 The original authenticated WARN Firehose/Perplexity/Gmail/Anthropic integrations
 belong to the retained legacy n8n route. No such service is connected by installing
-this OpenAI package. See docs/setup.md for that historical route.
+this OpenAI package. See the archived guide at https://github.com/Joboftheslug/talent-alpha-openai/blob/main/docs/setup.md for that historical route.

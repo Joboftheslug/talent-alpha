@@ -1,12 +1,14 @@
 # Acceptance status
 
-Version 2.0.1 targets ChatGPT and Codex with one engine. Claim support only for the
+Version 2.0.2 targets ChatGPT and Codex with one engine. Its naming/distribution
+update preserves the 2.0.1 runtime and saved-data contracts. Claim support only for the
 checks actually completed in the named host. A deterministic demo and a package
 validation are not end-to-end host acceptance.
 
 | Check | Status |
 | --- | --- |
 | Original engine baseline | PASS: 181 tests before changes |
+| 2.0.2 identity/distribution checks | PASS locally: 238 tests, 1 Windows symlink-permission skip; stable IDs and legacy-guide exclusion checked; lint, formatting, legacy export consistency and dependency audit pass |
 | 2.0.1 regression suite | PASS: 237 tests, 1 Windows symlink-permission skip; Ruff, legacy exports and dependency audit pass |
 | Codex fictional setup and capability degradation | PASS: saved/validated role, continuity export/inspect; live blocked when tools absent |
 | Portable archive extracted into a path containing spaces | PASS: deterministic demo and capability discovery |

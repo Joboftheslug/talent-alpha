@@ -3,7 +3,24 @@
 Notable changes to Talent Alpha. A version on `main` does not imply that a matching
 GitHub release ZIP or live account acceptance has been published.
 
-## [Unreleased]
+## [2.0.2] - 2026-12-02
+
+- Rename the maintained repository to talent-alpha-openai and present Talent Alpha
+  for ChatGPT and Codex with recruiter-first onboarding and corrected quick-start art.
+- Preserve plugin, skill and saved-data identities; exclude legacy integration guides
+  from the OpenAI archive and document ownership and protected-main policy.
+
+## [2.0.1] - 2026-12-02
+
+- Add verified delivery retries, explicit evaluation/generation dates and stronger
+  acceptance checks, with grounding examples and actual ChatGPT test evidence.
+
+## [2.0.0] - 2026-12-02
+
+- Add the portable OpenAI package, capability discovery, independent review workflow
+  and validated settings/history transfer. Verify Codex first.
+
+## Original upstream unreleased work
 
 - Sourcing handoff: `--sourcing-handoff` writes `sourcing-handoff.json` beside the card, mapping
   shown S and A companies onto a Noon role and a Juicebox search. A push step copies a

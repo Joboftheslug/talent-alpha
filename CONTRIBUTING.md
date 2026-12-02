@@ -49,7 +49,7 @@ acceptance and limitations in docs/verification; see docs/ACCEPTANCE.md.
 
 Never commit real candidate, employee or client data, credentials, working
 profiles or run history. Keep product copy plain and free of em dashes.
-Development issues belong to Joboftheslug/talent-alpha. Do not publish a release,
+Development issues belong to Joboftheslug/talent-alpha-openai. Do not publish a release,
 merge a shared branch or activate external services merely to test a change.
 
 Contributions are released under the repository's MIT license.

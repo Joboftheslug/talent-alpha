@@ -1,79 +1,99 @@
 # Talent Alpha for ChatGPT and Codex
 
-![Version](https://img.shields.io/badge/version-2.0.1-blue)
+![Version](https://img.shields.io/badge/version-2.0.2-blue)
+[![CI](https://github.com/Joboftheslug/talent-alpha-openai/actions/workflows/ci.yml/badge.svg)](https://github.com/Joboftheslug/talent-alpha-openai/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-Research fresh company-level layoffs, closures and funding distress against a saved
-hiring role. Get a checked HTML card with ranked signals, source links, a why-now,
-an outreach draft and a company-specific reason to move.
+**For recruiters and sourcers:** turn fresh company-level layoffs, closures and
+funding distress into a ranked research card for the role you are hiring.
 
-This is the OpenAI-focused fork maintained at
-[Joboftheslug/talent-alpha](https://github.com/Joboftheslug/talent-alpha), based on
-OnePromptMan's MIT-licensed Talent Alpha. Original attribution and the engine's
-data formats are preserved.
+Each card gives you source links, why the signal matters, a suggested opener and
+relevant details from your own offer. It identifies companies worth investigating.
+It does not establish any individual's skills or availability, and nothing is sent
+to candidates automatically.
 
-## Start
+![Illustrative Talent Alpha card using fictional companies.](assets/sample-card.png)
 
-Follow [installation](docs/INSTALL.md), then ask:
-- "Set up Talent Alpha for my company and hiring role."
-- "Run Talent Alpha for ENG-01."
-- "Run the fictional Talent Alpha acceptance case."
+This community-maintained OpenAI edition lives at
+[Joboftheslug/talent-alpha-openai](https://github.com/Joboftheslug/talent-alpha-openai).
+It builds on [OnePromptMan's Talent Alpha](https://github.com/onepromptman/talent-alpha)
+under the original MIT license. It is not an official OpenAI product.
 
-The workflow uses the host's available OpenAI models and native research tools.
-It needs Python 3.10+, readable packaged resources, writable working storage and
-genuinely independent agent contexts. Setup can save settings without research
-tools; a live scan cannot proceed without them.
+## Get started
 
-[Acceptance status](docs/ACCEPTANCE.md) distinguishes Codex fixture tests from
-ChatGPT and live-news tests. A package loading successfully is not a complete
-research test. No API key or hosted service is added by this fork.
+![Install in a supported ChatGPT or Codex environment, set up a hiring target, then run and review the card.](assets/quick-start.svg)
 
-## What happens
+1. **Choose your environment.** Follow [installation for ChatGPT or Codex](docs/INSTALL.md).
+   ChatGPT needs an environment that supports installed skill/plugin packages,
+   Python files and independent agents. Codex can also use an extracted package
+   through the explicit-path instructions. An ordinary chat without those tools
+   cannot run the full workflow.
+2. **Set up your role.** Ask: **"Set up Talent Alpha for my company and hiring role."**
+   Confirm your role, location, target industries and actual offer.
+3. **Run and review.** Ask: **"Run Talent Alpha for ENG-01."** Review the ranked card
+   and its evidence before deciding where to research people.
 
-Native research -> source-ID dedupe -> scanner -> deterministic source join ->
-independent Advocate and Skeptic -> separate read-only critics -> checked build.
+Try **"Run the fictional Talent Alpha acceptance case"** before using a real role.
+The package needs Python 3.10+, writable working storage, native search for live
+research and independent agent contexts. It adds no API key or hosted service.
+Missing capabilities are reported explicitly; setup can still save a role when
+research tools are unavailable.
 
-Cards identify companies and functions, not people. Uncertain or sharply disputed
-signals remain held for human review. Nothing automatically contacts candidates,
-starts a sourcing campaign or schedules future runs.
+## Keep your settings
 
-Save settings and event history in a workspace outside the installed plugin.
-For session-only storage, export a settings/history bundle and restore it after
-checking its organization and roles. Existing onepromptman-profile.md, role
-registries and per-role state filenames remain compatible.
+Use a stable working folder in Codex, separate from the installed package. In a
+session-only environment, ask for a **settings/history bundle**, save it, and
+provide it when continuing in another chat. A generated file or preview is not
+proof of durable storage.
 
-## Try the deterministic demo
+If delivery fails, ask **"Retry delivery of the last Talent Alpha card and settings."**
+The workflow checks and reuses the original files without rerunning research or
+changing history. Existing `talent-alpha` commands, `onepromptman-profile.md`, target
+registries and history filenames remain compatible with the renamed repository.
 
-With a resolved Python 3.10+ executable:
+## What has been tested
+
+Codex and an installed ChatGPT Work plugin passed fictional setup and research
+fixtures, independent reviews, checked card generation, deduplication and settings
+restore. ChatGPT also passed date checks, grounding pressure and delivery-only retry.
+Independent critics caught and repaired unsupported wording in full-card drafts.
+
+Live-news coverage, production role usefulness and scheduled runs remain unverified.
+ChatGPT persistent upload encountered host authentication limits; its card preview
+worked, but durable saving across chats remains unconfirmed. Version 2.0.2 updates
+presentation and packaging; the recorded installed-host workflow test used 2.0.1.
+See the dated [acceptance record](docs/ACCEPTANCE.md) for exact results and limits.
+
+## How it works
+
+Research → remove previously seen source IDs → shortlist → restore trusted source
+facts → independent Advocate and Skeptic → separate critics → checked HTML card.
+
+Sharp disagreements are held for human review. Each hiring target keeps its own
+event history. [Read the workflow explanation](docs/how-it-works.md).
+
+## Contribute
+
+Propose changes through [GitHub Issues](https://github.com/Joboftheslug/talent-alpha-openai/issues)
+and pull requests. The repository owner controls merges into `main`; automated
+checks must pass. See [repository governance](docs/GOVERNANCE.md) and
+[contributing](CONTRIBUTING.md) for the rules and developer setup.
+
+Developers can build the portable ZIP with:
 
 ```text
-<python> "tools/demo.py" --out "../talent-alpha-demo"
+python tools/package_plugin.py --out ../talent-alpha-openai.zip
 ```
 
-Use a new output folder; quote paths and prefix a quoted executable with & in
-PowerShell. This creates a fictional card evaluated as of 2026-09-07 using prepared
-judgments. Its Generated header and history use the actual UTC processing time.
-It tests the renderer, not model orchestration or live news.
+Use a new output path outside the checkout. The runtime uses Python's standard
+library. Development checks also use pytest, Ruff and Node for retained workflow
+regression tests. [Architecture](docs/architecture.md) and [AGENTS.md](AGENTS.md)
+describe the maintained sources.
 
-## Development
+## Legacy reference
 
-Read [AGENTS.md](AGENTS.md), [CONTRIBUTING.md](CONTRIBUTING.md) and the
-[architecture guide](docs/architecture.md). Development work is tracked in
-[this fork's GitHub Issues](https://github.com/Joboftheslug/talent-alpha/issues).
-The runtime is Python standard library only; development checks use pytest, Ruff
-and Node for legacy workflow regression tests.
-
-Build the portable archive with:
-
-```text
-<python> tools/package_plugin.py --out ../talent-alpha-openai.zip
-```
-
-The archive includes skills, role briefs, scripts, templates and fictional test
-inputs. It excludes Git, local environments, runtime profiles/history and n8n.
-
-## Legacy n8n
-
-The original [n8n workflows](https://github.com/Joboftheslug/talent-alpha/tree/main/n8n) remain source-compatible reference, including
-their Anthropic model nodes. They are not an OpenAI implementation and are excluded
-from the OpenAI plugin archive. See [legacy setup](docs/setup.md) if maintaining
-that separate route. Automatic scheduling and provider migration are separate work.
+The original Claude/n8n integrations are retained as historical source, with their
+original provider dependencies. They are not the supported OpenAI installation and
+are excluded from its package. See the [archived integration guide](https://github.com/Joboftheslug/talent-alpha-openai/blob/main/docs/setup.md)
+and [legacy workflows](https://github.com/Joboftheslug/talent-alpha-openai/tree/main/n8n)
+only when maintaining that separate route. Original credits and license remain.

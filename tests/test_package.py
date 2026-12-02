@@ -36,6 +36,18 @@ def extracted(tmp_path):
     return destination
 
 
+def test_openai_package_excludes_legacy_provider_instructions(tmp_path):
+    installed = extracted(tmp_path)
+    assert not (installed / "docs/setup.md").exists()
+    assert not (installed / "docs/sourcing-handoff.md").exists()
+    assert not (installed / "n8n").exists()
+    manifest = json.loads((installed / "plugin.json").read_text(encoding="utf-8"))
+    assert manifest["name"] == "talent-alpha"
+    for skill in ("talent-alpha", "talent-alpha-setup"):
+        assert (installed / "skills" / skill / "SKILL.md").is_file()
+    assert (installed / "evals/fixtures/onepromptman-profile.md").is_file()
+
+
 def test_archive_runs_the_real_demo_without_checkout_or_private_data(tmp_path):
     installed = extracted(tmp_path)
     assert (installed / "plugin.json").is_file()

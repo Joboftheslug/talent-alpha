@@ -20,7 +20,7 @@ Read `CONTRIBUTING.md` before making changes and `docs/architecture.md` for the 
 
 ### Issue tracker
 
-Track development work in GitHub Issues for `Joboftheslug/talent-alpha`. See `docs/agents/issue-tracker.md`.
+Track development work in GitHub Issues for `Joboftheslug/talent-alpha-openai`. See `docs/agents/issue-tracker.md`.
 
 ### Domain docs
 
