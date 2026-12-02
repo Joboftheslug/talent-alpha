@@ -696,42 +696,6 @@ def test_only_a_three_rank_split_is_held(batch, advocate, skeptic, held):
     assert candidate["held"] is held
 
 
-def test_critic_policy_and_repair_instruction_are_pinned():
-    def flat(rel):
-        return " ".join((ROOT / rel).read_text(encoding="utf-8").split())
-
-    critic = flat("agents/critic.md")
-    skill = flat("skills/talent-alpha/SKILL.md")
-    assert "when any MED finding names a `why`, `hook` or `edge` slot" in critic
-    assert "LOW findings are advisory" in critic
-    assert "any MED finding on a `why`, `hook` or `edge` slot" in skill
-    assert "removing the ungrounded claim; do not substitute an inference" in skill
-    assert "<run folder>/laps/<judge>_verdicts.lap<N>.json" in skill
-    assert "compares the verdicts that passed the critic" in skill
-
-
-def test_setup_tool_check_and_eval_prompt_placeholders_are_pinned():
-    # Setup names a missing WebSearch tool instead of guessing, walks
-    # the n8n route step by step instead of handing over a file, and the eval prompt says
-    # what a hand run substitutes for the harness placeholders.
-    def flat(rel):
-        return " ".join((ROOT / rel).read_text(encoding="utf-8").split())
-
-    setup = flat("skills/talent-alpha-setup/SKILL.md")
-    assert "Check for this session's WebSearch tool" in setup
-    assert "Never substitute WebFetch, a connector, made-up news" in setup
-    assert "step by step, waiting after each action" in setup
-    assert (
-        "never create a credential, import, activate or schedule anything in n8n"
-        in setup
-    )
-
-    prompt = flat("evals/card-accuracy/prompt.md")
-    assert "replace every `{{plugin_dir}}` with the loaded plugin's root" in prompt
-    assert "ignore the `model:` line" in prompt
-    assert "{{plugin_dir}}/skills/talent-alpha/scripts/render.py build" in prompt
-
-
 def test_scanner_functions_are_labelled_inferred_through_to_the_card(batch):
     # First-install review: the scanner's guessed functions sat beside source facts
     # under a neutral key, and each run spent a repair lap rediscovering that.
@@ -742,7 +706,7 @@ def test_scanner_functions_are_labelled_inferred_through_to_the_card(batch):
     result = build(batch)
     assert result.returncode == 0, result.stdout + result.stderr
     card = (batch / "card.html").read_text(encoding="utf-8")
-    assert "Job titles are inferred from the signal, not named by the source." in card
+    assert "Title chips name only functions or teams stated by the source." in card
     for brief in ("agents/advocate.md", "agents/skeptic.md", "agents/critic.md"):
         assert "`inferred_functions`" in (ROOT / brief).read_text(encoding="utf-8")
 

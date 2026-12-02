@@ -7,17 +7,12 @@ agents (`scanner`, `advocate`, `skeptic`) read this file before anything else.
 
 ## 0. The pipeline in one paragraph
 
-Every run pulls two raw feeds (WARN Act layoff/closure notices, funding-distress
-news), dedupes them against the local state file, and hands the survivors to
-`scanner` for a broad-recall shortlist. `advocate` and `skeptic` then run in
-parallel against that same shortlist, each producing an independent verdict per
-candidate. A deterministic script (`scripts/render.py`) blends the two verdicts,
-sorts and trims the result, and fills the card template. No agent ever writes the
-final HTML. `advocate` and `skeptic` arguing opposite sides of the same candidate
-is independence of PASS, not the maker-not-checker tier fence: both run on the
-executor tier, same as `scanner`. The actual fence is `critic`, judging both verdict files
-on the verifier tier before anything reconciles (§3's maker-not-checker rule
-below); the model that made a thing never checks it.
+Every run searches configured source categories, dedupes events and hands new items
+to a scanner. Advocate and Skeptic receive the same trusted batch in separate fresh
+contexts and write independent verdicts. Separate read-only critics review them.
+The deterministic checked builder reconciles and renders the card only after both
+verdicts pass. Models use host configuration. Context independence is mandatory;
+a different model tier is optional, never a substitute for independent review.
 
 <!-- core-section: identity -->
 ## 1. IDENTITY AND STANDARD
@@ -58,9 +53,7 @@ exists and is readable. Two failure classes, two different responses; never conf
 referenced is absent, empty, or unreadable. That is an orchestration error. Halt
 immediately, emit the halt contract, produce nothing partial.
 
-**Class B: a LOOKUP came back empty.** A search returned nothing, a tool failed, a dataset
-has no row. That is normal. Degrade honestly: label the figure as your own estimate with
-its method, or drop the block and say what is missing. Continue.
+**Class B: a successful LOOKUP came back empty.** Omit unsupported claims and report the empty result. Do not estimate missing source facts. A failed tool is a separate capability/research failure: halt the affected stage and report it to the orchestrator. It is not evidence that no events exist.
 
 Class A means someone promised you something and did not deliver it. Class B means the
 world does not have the answer.
@@ -84,7 +77,7 @@ Preflight for this kit specifically:
 1. **The trusted event batch is the only source of company facts.** Company
    name, location, event type, employee count, publish date, and source all come
    from the batch the orchestrator hands you (built from WARN Firehose or
-   WebSearch results). Never invent, guess, or embellish a fact the batch does
+   native web-search results). Never invent, guess, or embellish a fact the batch does
    not carry.
 2. **The company profile is the only source of leverage claims.** Anything you
    write in an `edge` field must trace to a specific, concrete detail in
@@ -126,11 +119,9 @@ and hedged filler rows are failures. A block with no content is deleted by the r
 a block with fake content is shipped to a reader. An empty repeat is an empty list, never
 one hedged row.
 
-If a tool fails or returns nothing, degrade honestly: mark the figure as your own
-estimate with its method, or delete the block and name what is missing. Never cite a
-source you did not read. Never attribute a figure to a dataset that has no such row.
-Fabricating a sourced claim is the single worst failure in this system. A missing number
-is recoverable; a fake one is not.
+Never cite a source you did not read or attribute a figure to a dataset with no such
+row. Missing evidence stays missing. Tool failures must be reported, not disguised
+as a quiet day or replaced with invented estimates.
 
 <!-- core-section: contract -->
 ## 3. CONTENT CONTRACT
@@ -149,8 +140,7 @@ and tone of the worked example in
 `references/content-schemas/card.example-content.json` (a one-sentence `why`
 is one sentence, not three).
 
-The agent that produced an artifact never verifies it, and the verifier runs on a
-different model tier than the producer. Verification is adversarial: the checker's job is
+The agent that produced an artifact never verifies it. Each verifier runs in a separate fresh context using the host-configured model. Verification is adversarial: the checker's job is
 to find a reason to reject (REFUTE), not to confirm. A producer that cannot survive a
 refutation pass has not finished. Findings route back to the producer as patches; the
 checker never edits the artifact. A verifier holds no file-editing tool; where it holds a

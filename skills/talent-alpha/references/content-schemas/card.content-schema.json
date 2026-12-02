@@ -13,6 +13,7 @@
       "properties": {
         "author": {"type": "string", "description": "Recipient name; 'Your name' if unset in the profile."},
         "run_date": {"type": "string", "description": "Human-readable build timestamp, e.g. an RFC-1123 string."},
+        "evaluation_date": {"type": "string", "description": "YYYY-MM-DD UTC date used for event ages and source windows. New builds always set it; optional for legacy saved cards."},
         "company_name": {"type": "string"},
         "role_title": {"type": "string"},
         "role_location": {"type": "string"},

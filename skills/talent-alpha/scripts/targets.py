@@ -9,9 +9,18 @@ import json
 import os
 import re
 import tempfile
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 from render import CONTENT_SCHEMA, config_problems, load, schema_problems
+
+
+def validate_state_name(name):
+    """Settings and generated config names can never hold event history."""
+    leaf = PureWindowsPath(name).name.casefold()
+    if leaf in {"onepromptman-profile.md", "talent-alpha-targets.json"} or (
+        leaf.startswith("talent-alpha-n8n-config") and leaf.endswith(".json")
+    ):
+        raise ValueError("stateFile collides with settings or a generated config")
 
 
 def prepare(path):
@@ -52,6 +61,7 @@ def prepare(path):
             if namespace
             else "talent-alpha-state.json"
         )
+        validate_state_name(state_name)
         state_path = str((path.parent / state_name).resolve()).casefold()
         if state_path in state_paths:
             raise ValueError("each role needs its own stateFile")
@@ -79,7 +89,8 @@ def activate(profile, config):
     name = re.search(r"^name:\s*(.+)$", org[1], re.MULTILINE) if org else None
     if (
         not name
-        or re.sub(r"\s*\([^\n]*\)\s*$", "", name[1]).strip() != config["companyName"]
+        or re.sub(r"\s*\(stated by user\)\s*$", "", name[1]).strip()
+        != config["companyName"]
     ):
         raise ValueError(
             "confirm the Organization name in the shared profile before activating this target"

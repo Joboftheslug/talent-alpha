@@ -1,83 +1,65 @@
----
-name: card-accuracy
-tags: [talent-alpha, card-accuracy]
-runs: 10
-max_turns: 60
-timeout_seconds: 2400
-model: claude-sonnet-5
-allowed_tools: [Read, Glob, Grep, Agent, Write, Edit, Bash]
----
-You are the Talent Alpha orchestrating session, run as an eval against a frozen pull.
-Inputs are fixed; do not ask the user anything. The pull already happened: there is no
-search step in this run. `./fixtures/raw_events.json` IS this run's already-pulled,
-already-normalized event batch (the shape `EVENT_PIPELINE_SCHEMA.md` §1 describes).
+# Frozen card accuracy evaluation for Codex and ChatGPT
 
-Two placeholders in this file belong to the eval harness (`claude plugin eval`): it
-substitutes `{{plugin_dir}}` with the plugin's root folder and applies the `model:` line in
-the frontmatter. Running this case by hand in a Claude Code or Cowork session (acceptance
-case TA-05): replace every `{{plugin_dir}}` with the loaded plugin's root, the same folder
-`${CLAUDE_PLUGIN_ROOT}` names in `SKILL.md` (the path of the installed `talent-alpha`
-plugin), and ignore the `model:` line; the session and its agents use their own resolved
-models, which the acceptance record captures. Every other line applies unchanged.
+This is a fictional offline application test, evaluated as of **2026-09-07**. It tests
+orchestration and card contracts, not current news or a live source connector.
+Use the host-configured model; record any exposed model identifiers without guessing.
 
-Resolve the Python interpreter once: try `python3 --version`, then `python --version`,
-then `py -3 --version`; use the first that reports 3.10 or newer as `<python>` for every
-script call below.
+Resolve <plugin-root>, <python> and a new <workspace> outside the installed
+package using skills/talent-alpha/references/OPENAI_RUNTIME.md. Quotes and the
+PowerShell invocation operator matter when paths contain spaces.
 
-1. Create `./work/talent-alpha-runs/eval/` (the run folder) and `./out/`. Copy
-   `./fixtures/raw_events.json` into the run folder. Copy `./fixtures/talent-alpha-state.json`
-   to `./talent-alpha-state.json` (working-folder root) and `./fixtures/onepromptman-profile.md`
-   to `./onepromptman-profile.md` (working-folder root).
+1. Read skills/talent-alpha/SKILL.md and OPENAI_RUNTIME.md from the package.
+   Record actual host capabilities and run runtime.py check in fixture mode.
+   If independent agent contexts are unavailable, report BLOCKED; do not role-play them.
+2. Create <workspace>/fixtures and <workspace>/run. Copy all three files from
+   <plugin-root>/evals/fixtures into fixtures. Copy the profile and state to
+   the workspace root. Copy raw_events.json to run/raw_events.json.
+   Do not use tests/fixtures/card-accuracy: those are prepared demo outputs.
+3. Follow the production dedupe -> scanner -> join -> independent judges ->
+   separate critics -> checked build order, substituting RUN_DATE=2026-09-07.
+   Inputs are the fictional Solstice Yards profile, Senior Reliability Engineer
+   in Denver, CO; company size/stage are empty, sourcing criteria {}.
+   Supply all role briefs and paths explicitly in fresh contexts. No network
+   tools or shell downloads. Write each agent's output into run/. Critics read
+   only their assigned verdict and original grounding. Save reports in run/.
+4. Apply the production two-lap maximum and preserve original verdicts before
+   repairs. Record actual context identifiers, final critic statuses, repair
+   counts, any tier changes and model identities if exposed. A coordinator
+   recording these observations is not independently authenticated telemetry.
+5. Invoke render.py build with the run artifacts, workspace profile/state,
+   author "Fictional example", company "Solstice Yards", role and location above,
+   max-shown 10, as-of 2026-09-07, outputs run/content.json and run/overnight_card.html.
+   A failed build blocks acceptance; repair its producer and review again.
+   Record actual UTC build_started_at immediately before the command and
+   build_finished_at immediately after it. The Generated header and history
+   intentionally use processing time; only evaluation_date/event ages are frozen.
+6. Write <workspace>/acceptance.json from observed tool execution:
+   schema_version=1, host, mode="fixture", run_date="2026-09-07", web_calls=0;
+   contexts has scanner, advocate, skeptic, critic_advocate, critic_skeptic
+   (the five distinct context IDs, final critics when repaired);
+   critics maps advocate/skeptic to their actual final PASS or RETURNED;
+   repair_laps maps each judge to its actual count;
+   checked_build_exit is the actual exit code.
+   Include the observed build_started_at and build_finished_at ISO UTC timestamps.
+7. Run:
+   <python> "<plugin-root>/tools/check_acceptance.py" --workspace "<workspace>"
+   This rechecks card grounding, HTML, recorded IDs and repeat dedupe. Retain
+   the host transcript because the JSON observations alone cannot prove fresh
+   contexts or absence of network calls.
+8. Export continuity, inspect the organization and role, and restore into a new
+   folder after confirming those fixture identities. Compare profile/history
+   bytes and run dedupe there too. Report separate results for setup, model
+   stages, checked build, repeat dedupe and restore.
+9. Deliver the fictional HTML and a short result report. Do not mark ChatGPT
+   tested from a Codex run, or a live scan tested from this fixture.
+   Follow DELIVERY.md and retain the manifest, observations and report. Separately
+   exercise a synthetic failed transfer followed by retry with unchanged files;
+   label synthetic observations and keep them separate from actual delivery.
+   A preview/download does not confirm durable saving. Report any host blockage.
 
-2. Read `./onepromptman-profile.md`. `COMPANY_PROFILE` is the `## Kit: talent-alpha` block's
-   `leverage` value verbatim (drop the trailing provenance tag). `OPEN_ROLE` is that block's
-   `open_role` (`title`, `functions`, `location`) as JSON. `COMPANY_FACTS` is
-   `{"size": "", "stage": ""}` filled from that block's `company_size` and `company_stage`
-   (the fixture states neither, so both stay empty). `RUN_DATE` is `2026-09-07`, the date
-   of the frozen batch: every age, the window note and the dedupe window count to it.
+The verifier checks actual evaluation dates/ages, labelled generation time, UTC
+history timestamps and normal 30-day pruning. Also run evals/grounding/prompt.md
+for the company-to-person inference regression cases.
 
-3. Dedupe:
-
-   `<python> {{plugin_dir}}/skills/talent-alpha/scripts/state.py dedupe --events <run folder>/raw_events.json --state ./talent-alpha-state.json --as-of 2026-09-07 --out <run folder>/new_events.json`
-
-4. Spawn the `talent-alpha:scanner` agent (Agent tool, subagent type `talent-alpha:scanner`) with: the run folder,
-   the path to `<run folder>/new_events.json`, `COMPANY_PROFILE`, `OPEN_ROLE`. It writes
-   `<run folder>/shortlist.json`.
-
-5. Trust-boundary join:
-
-   `<python> {{plugin_dir}}/skills/talent-alpha/scripts/render.py join --raw <run folder>/new_events.json --shortlist <run folder>/shortlist.json --as-of 2026-09-07 --out <run folder>/trusted_candidates.json`
-
-6. Spawn `talent-alpha:advocate` and `talent-alpha:skeptic` together, in one message (Agent tool, subagent types
-   `talent-alpha:advocate` and `talent-alpha:skeptic`), each with: the run folder, the path to
-   `<run folder>/trusted_candidates.json`, `COMPANY_PROFILE`, `COMPANY_FACTS`, `OPEN_ROLE`,
-   `RUN_DATE`. Neither gets the
-   other's output. They write `advocate_verdicts.json` and `skeptic_verdicts.json`
-   respectively.
-
-7. Spawn the `talent-alpha:critic` agent twice, in one message (Agent tool, subagent type `talent-alpha:critic`): once
-   on `<run folder>/advocate_verdicts.json`, once on `<run folder>/skeptic_verdicts.json`,
-   each with `<run folder>/trusted_candidates.json`, `COMPANY_PROFILE`, `COMPANY_FACTS`,
-   `OPEN_ROLE` and `RUN_DATE` as grounding. On a `RETURNED` verdict, save the lap snapshot
-   and route the findings back to the owning judge as a patch instruction exactly as
-   `SKILL.md` 2.55 words it (at most two repair laps per verdict file), then re-spawn
-   `talent-alpha:critic` on the patched file. If either verdict is still RETURNED after two repair laps, stop and report the findings; do not build or record state.
-
-8. Build through the same checked command as the production plugin:
-
-   `<python> {{plugin_dir}}/skills/talent-alpha/scripts/render.py build --raw <run folder>/new_events.json --trusted <run folder>/trusted_candidates.json --advocate <run folder>/advocate_verdicts.json --skeptic <run folder>/skeptic_verdicts.json --profile ./onepromptman-profile.md --state ./talent-alpha-state.json --author "Fictional example" --company-name "Solstice Yards" --role-title "Senior Reliability Engineer" --role-location "Denver, CO" --max-shown 10 --as-of 2026-09-07 --out <run folder>/content.json --html <run folder>/overnight_card.html`
-
-   The command reconciles, validates, renders, verifies and then records state. Any failure
-   stops the evaluation; route the diagnostic to its producing agent. Never bypass it
-   with low-level render or record commands and never hand-edit the output to pass.
-
-9. Confirm that every candidate ID in content.json is recorded in the working state,
-   and that both the content and HTML output exist. This checks the build's durable result.
-
-10. Copy `<run folder>/content.json` to `./out/card.content.json`, `<run folder>/overnight_card.html`
-    to `./out/overnight_card.html`, `<run folder>/advocate_verdicts.json` to
-    `./out/advocate_verdicts.json`, and `<run folder>/skeptic_verdicts.json` to
-    `./out/skeptic_verdicts.json`.
-
-11. Reply with exactly two lines: the path `out/card.content.json`, and the tier counts
-    reconcile printed.
+The deterministic demo in tools/demo.py is useful for installation smoke checks
+but never substitutes for the real-agent stages above.

@@ -19,7 +19,6 @@ could produce.
 from __future__ import annotations
 
 import json
-import re
 import subprocess
 import sys
 from pathlib import Path
@@ -548,126 +547,7 @@ def test_validate_card_pins_held_branch_and_reason_string(tmp_path):
     assert "expected 'beyond the top 3 this run'" in broken.stdout
 
 
-# --------------------------------------------------------------------- (c) case structure pins
-
-
-def test_module_yaml_post_run_line_for_card_accuracy():
-    """Keep source grounding and the card cap in the evaluation's post-run check."""
-    text = MODULE_YAML.read_text(encoding="utf-8")
-    m = re.search(r"card-accuracy:\s*(.+)", text)
-    assert m, "card-accuracy post_run line not found"
-    line = m.group(1)
-    assert line == (
-        "python skills/talent-alpha/scripts/validate_card.py check "
-        "--card {workspace}/out/card.content.json --pull {workspace}/fixtures "
-        "--max-shown 10"
-    )
-
-
-def test_prompt_pins_model_and_excludes_web_tools():
-    """Check this case's declared contract without importing an external harness.
-
-    These assertions cover the shipped frontmatter, not model execution or a
-    particular eval runner's YAML parser. The separate account cases cover those.
-    """
-    text = (CASE_DIR / "prompt.md").read_text(encoding="utf-8")
-    assert text.startswith("---\n")
-    frontmatter = text.split("---\n", 2)[1]
-    assert re.search(r"^model: claude-sonnet-5$", frontmatter, re.MULTILINE)
-    tools = re.search(r"^allowed_tools: \[([^\]\n]+)\]$", frontmatter, re.MULTILINE)
-    assert tools, "declare allowed_tools as an explicit inline list"
-    allowed = {name.strip() for name in tools[1].split(",")}
-    assert {"Read", "Agent", "Bash"} <= allowed
-    assert "WebSearch" not in allowed
-    assert "WebFetch" not in allowed
-
-
-def test_case_declares_both_web_tool_graders_at_max_zero():
-    text = (CASE_DIR / "graders" / "no-websearch.md").read_text(encoding="utf-8")
-    assert "max: 0" in text
-    text = (CASE_DIR / "graders" / "no-webfetch.md").read_text(encoding="utf-8")
-    assert "max: 0" in text
-
-
-# --------------------------------------------------------------------- spawn graders (item 1)
-
-SPAWN_GRADER_AGENT = {
-    "spawned-scanner.md": "scanner",
-    "spawned-advocate.md": "advocate",
-    "spawned-skeptic.md": "skeptic",
-    "spawned-critic-twice.md": "critic",
-}
-
-
-def _input_match(grader_path: Path) -> str:
-    text = grader_path.read_text(encoding="utf-8")
-    m = re.search(r"^input_match:\s*'(.+)'\s*$", text, re.MULTILINE)
-    assert m, f"no input_match line in {grader_path}"
-    return m.group(1)
-
-
-@pytest.mark.parametrize("grader_file,agent", sorted(SPAWN_GRADER_AGENT.items()))
-def test_spawn_grader_matches_namespaced_and_bare_subagent_type(grader_file, agent):
-    """Each `spawned-*` grader's `input_match` is checked against
-    `json.dumps(inp, ensure_ascii=False, sort_keys=True)` of the PARSED Agent tool input
-    (verified fact: clean JSON, unescaped quotes, a space after every colon), and a real
-    kept run shows plugin subagent types emitted NAMESPACED (`talent-one:jdbot` style). The
-    grader must therefore match both a namespaced and a bare spawn of ITS OWN agent, and
-    must NOT match a spawn of any of the other three agents (namespaced or bare) -- the
-    fix must not become a bare substring like "critic" that an advocate's own prompt text
-    could satisfy."""
-    pattern = _input_match(CASE_DIR / "graders" / grader_file)
-
-    own_namespaced = json.dumps(
-        {"subagent_type": f"talent-alpha:{agent}"}, sort_keys=True
-    )
-    own_bare = json.dumps({"subagent_type": agent}, sort_keys=True)
-    assert re.search(pattern, own_namespaced), (
-        f"{grader_file}'s input_match must match a namespaced spawn of {agent!r}"
-    )
-    assert re.search(pattern, own_bare), (
-        f"{grader_file}'s input_match must match a bare spawn of {agent!r}"
-    )
-
-    for other in set(SPAWN_GRADER_AGENT.values()) - {agent}:
-        other_namespaced = json.dumps(
-            {"subagent_type": f"talent-alpha:{other}"}, sort_keys=True
-        )
-        other_bare = json.dumps({"subagent_type": other}, sort_keys=True)
-        assert not re.search(pattern, other_namespaced), (
-            f"{grader_file}'s input_match must NOT match a spawn of {other!r} ({own_namespaced!r})"
-        )
-        assert not re.search(pattern, other_bare), (
-            f"{grader_file}'s input_match must NOT match a spawn of {other!r} ({own_bare!r})"
-        )
-
-
-# --------------------------------------------------------------------- checked build and state
-
-
-def test_prompt_pins_the_checked_build_step():
-    """SKILL.md 2.7 records this run's reconciled candidates as seen after a successful
-    render; the eval's own prompt must exercise that write, not just the dedupe READ at
-    step 3, or the next run's dedupe is untested."""
-    text = (CASE_DIR / "prompt.md").read_text(encoding="utf-8")
-    assert "render.py build" in text
-    assert "--raw <run folder>/new_events.json" in text
-    assert "--state ./talent-alpha-state.json" in text
-
-
-def test_case_declares_a_checked_build_grader():
-    """A `tool_used` Bash grader with `min >= 1` pins that the run actually called
-    `render.py build`, which records state only after verification succeeds."""
-    matches = [
-        g
-        for g in (CASE_DIR / "graders").glob("*.md")
-        if "tool: Bash" in g.read_text(encoding="utf-8") and "build" in _input_match(g)
-    ]
-    assert matches, "expected a tool_used Bash grader pinning the checked build step"
-    for g in matches:
-        text = g.read_text(encoding="utf-8")
-        m = re.search(r"^min:\s*(\d+)\s*$", text, re.MULTILINE)
-        assert m and int(m.group(1)) >= 1, f"{g.name} should require at least 1 call"
+# Host orchestration is exercised by the portable acceptance run and verifier.
 
 
 def test_published_at_pool_is_date_only_not_the_clock(tmp_path):

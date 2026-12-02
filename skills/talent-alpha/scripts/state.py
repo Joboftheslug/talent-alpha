@@ -5,10 +5,9 @@ DESIGN NOTE (read this before changing the shape below).
 
 The n8n version of this workflow dedupes against a Data Table
 (`talent_alpha_events_seen`, one row per seen `event_id`) that n8n persists for you
-between scheduled runs. Running the same pipeline on demand, in a Claude
-Code / Cowork session, has no equivalent managed store: the working folder is
-the only thing that can plausibly survive between invocations. This script is
-that equivalent, as a single flat JSON file:
+between scheduled runs. OpenAI hosts use a confirmed working folder or explicit
+settings/history export and restore when session storage is temporary. This
+script preserves the shared state contract as one flat JSON file:
 
     talent-alpha-state.json          (working-folder root, next to the
                                        shared onepromptman-profile.md)

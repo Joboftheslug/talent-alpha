@@ -1,83 +1,55 @@
 # Contributing
 
-Thanks for helping. Small, focused pull requests are easiest to review.
+Read AGENTS.md, docs/architecture.md and the applicable runtime contracts before
+editing. Keep the shared Python engine, skill instructions and checks consistent.
+The runtime has no third-party Python dependencies. The original author and MIT
+license must remain credited.
 
-Make changes directly in this repository. Keep runtime instructions, schemas and
-tests together. The plugin has no third-party Python runtime dependencies. Tests
-use pytest and Node; they do not need another repository, credentials or model calls.
-Start with the [architecture guide](docs/architecture.md) for the source map.
+Use Python 3.10+ and Node 24 for development. In Codex, discover the bundled Python
+before trying PATH executables. Create a local environment and install
+requirements-dev.txt plus ruff==0.17.3. Node is required for the retained n8n
+JavaScript regression tests; it is not a plugin runtime dependency.
 
-## Set up
+## Checks
 
-Use Python 3.10 or later and Node 24 for the full test suite. CI tests Python 3.10,
-3.11 and 3.14 on Linux. Node executes exported n8n Code nodes in a fixture harness;
-it is not required for plugin users. Check `python3 --version` and `node --version`.
+Run from the repository root with your resolved development executables:
 
-On macOS or Linux, from the repository root:
-
-```bash
-python3 -m venv .venv
-. .venv/bin/activate
-python -m pip install -r requirements-dev.txt ruff==0.17.3
+```text
+<python> -m ruff check .
+<python> -m ruff format --check .
+<python> -m pytest -q
+<python> n8n/tools/build_workflows.py --check
+<python> -m pip_audit -r requirements-dev.txt
 ```
 
-On Windows PowerShell:
+On restricted Windows installations, use a new owned pytest temporary directory
+outside the installed checkout, for example --basetemp=../pytest-run-unique.
+Do not claim a full pass if Node tests skip. CI runs supported Python versions
+and the dependency audit; install pip-audit to reproduce the latter locally.
 
-```powershell
-py -3 -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements-dev.txt ruff==0.17.3
+Changes to n8n/code, n8n/prompts, the shared template or targeting playbook require
+regenerating both legacy workflow exports. Do not patch embedded export strings
+without their maintained source. The legacy provider has not been migrated.
+
+## Package
+
+```text
+<python> tools/package_plugin.py --out ../talent-alpha-openai.zip
 ```
 
-On Windows, use `.venv\Scripts\python.exe` and `.venv\Scripts\ruff.exe` below.
+Choose a new archive path outside the checkout. The packager validates metadata,
+skill entry points and required resources. It includes fictional fixtures needed
+by the demo and excludes local data, caches, environments and legacy n8n exports.
+It packages the current files; use a reviewed clean commit for a release.
 
-## Before you open a pull request
+Extract the ZIP into a path containing spaces and run tools/demo.py. For skill
+changes, also follow evals/card-accuracy/prompt.md with actual fresh host agents.
+The deterministic demo does not replace that application test. Record host-specific
+acceptance and limitations in docs/verification; see docs/ACCEPTANCE.md.
 
-```bash
-ruff check .
-ruff format --check .
-python -m pytest -q
-python n8n/tools/build_workflows.py --check
-```
+Never commit real candidate, employee or client data, credentials, working
+profiles or run history. Keep product copy plain and free of em dashes.
+Development issues belong to Joboftheslug/talent-alpha-openai. Do not publish a release,
+merge a shared branch or activate external services merely to test a change.
 
-Missing Node skips the JavaScript checks locally; that is not a full validation.
-CI installs Node explicitly and runs a dependency audit as well. See
-[CI](.github/workflows/ci.yml) and [account acceptance](docs/ACCEPTANCE.md).
-
-When changing `n8n/code/`, `n8n/prompts/`, the shared template or targeting playbook,
-run `python n8n/tools/build_workflows.py` and commit both workflow exports with the
-source change. Workflow topology and node settings live in those exports; the
-builder updates the maintained code, prompts and layout in place. Do not paste
-fixes only into embedded Code-node strings. The golden-sample test prints the
-regeneration command when a renderer/template change affects the sample HTML.
-
-If Claude Code is installed, also run `claude plugin validate .`. This validates
-the package structure; it does not establish live model or account acceptance.
-
-## Package a reviewed commit
-
-Use a clean checkout after the checks above pass. From the repository root:
-
-```bash
-git status --short
-git archive --format=zip --output=../talent-alpha.zip HEAD
-```
-
-Choose an unused output filename if that path already exists. `git archive` exports
-committed files only, with `.claude-plugin/plugin.json` at the ZIP root. It excludes
-local environments, caches, profiles and run data. Uncommitted edits are not included.
-Keep tests and fictional fixtures: the no-key demo uses them. Do not ZIP the whole
-working directory, which can include credentials and personal configuration.
-
-Before publishing, record the commit and ZIP checksum, check that manifest/module
-versions agree, and validate the package. Publish the same reviewed commit and ZIP.
-Retain historical tags; generated workflow exports and the sample HTML are intended
-distribution files. Local audit logs and intermediate builds do not belong in Git.
-Each claimed live client still needs its own [acceptance cases](docs/ACCEPTANCE.md).
-
-## House rules
-
-- Keep the scripts working on Python 3.10: they run on the user's own `python3`.
-- No real candidate, employee or client data anywhere, including tests and examples.
-- Plain English in docs, short sentences, no em dashes.
-
-By contributing you agree your work is released under the repository's MIT license.
+Contributions are released under the repository's MIT license.

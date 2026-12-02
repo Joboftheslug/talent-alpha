@@ -1,0 +1,37 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "talent-alpha",
+  "version": "2.0.2",
+  "description": "Company-level recruiting signal research for ChatGPT and Codex, with independent reviewers and checked HTML cards.",
+  "author": {
+    "name": "OnePromptMan"
+  },
+  "repository": "https://github.com/Joboftheslug/talent-alpha-openai",
+  "homepage": "https://github.com/Joboftheslug/talent-alpha-openai",
+  "license": "MIT",
+  "keywords": [
+    "recruiting",
+    "research",
+    "layoffs",
+    "funding-distress"
+  ],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/talent-alpha-setup/SKILL.md",
+      "interface": {
+        "displayName": "Talent Alpha for ChatGPT and Codex",
+        "shortDescription": "Recruiting signal research",
+        "longDescription": "Configure a hiring target and investigate fresh company-level layoff, closure and funding-distress signals. Independent reviewers assess role fit; a deterministic validator builds the HTML card. Check the acceptance record for verified environments.",
+        "developerName": "Joboftheslug",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive"
+        ],
+        "defaultPrompt": [
+          "Set up Talent Alpha for an open role.",
+          "Run Talent Alpha using my saved role."
+        ]
+      }
+    }
+  }
+}
