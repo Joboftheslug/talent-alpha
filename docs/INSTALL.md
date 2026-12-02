@@ -43,6 +43,13 @@ The installed package is read-only. Save working data elsewhere. Codex can reuse
 stable working folder. When storage is session-only, ask for a settings/history
 export before leaving. Save the delivered bundle yourself.
 
+The final response distinguishes generated files, working previews/downloads and
+confirmed saved settings. If delivery is partial, ask "retry delivery of the last
+Talent Alpha card and settings". The skill verifies the original artifact hashes
+and retries those files without researching again. A file-service authentication
+error may require a supported alternative download route; local export alone does
+not protect data after a session ends.
+
 To continue elsewhere, provide the bundle, inspect its organization and roles,
 confirm the intended target, then restore into a new empty location. The restore
 command refuses existing destinations, conflicting identities and unsafe files.

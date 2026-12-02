@@ -1,6 +1,6 @@
 # Talent Alpha for ChatGPT and Codex
 
-![Version](https://img.shields.io/badge/version-2.0.0-blue)
+![Version](https://img.shields.io/badge/version-2.0.1-blue)
 
 Research fresh company-level layoffs, closures and funding distress against a saved
 hiring role. Get a checked HTML card with ranked signals, source links, a why-now,
@@ -50,7 +50,8 @@ With a resolved Python 3.10+ executable:
 ```
 
 Use a new output folder; quote paths and prefix a quoted executable with & in
-PowerShell. This creates a fictional card dated 2026-09-07 using prepared judgments.
+PowerShell. This creates a fictional card evaluated as of 2026-09-07 using prepared
+judgments. Its Generated header and history use the actual UTC processing time.
 It tests the renderer, not model orchestration or live news.
 
 ## Development

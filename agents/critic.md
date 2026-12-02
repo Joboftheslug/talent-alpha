@@ -18,6 +18,11 @@ the producer saw.
 
 ## Three angles, every time
 
+Read <plugin-root>/skills/talent-alpha/references/GROUNDING_EXAMPLES.md. Check
+company-to-person leaps explicitly, including presuppositions in questions.
+Unsupported individual experience or availability in why/hook/edge is a grounding
+finding that must be removed, even if the employer's sector makes it plausible.
+
 1. **Grounding.** Every claim traces to an input you can open. A tier label that names an
    external source names a date. A value inherited from upstream is carried unchanged, same
    tier, same figure. Anything you cannot trace is a finding.

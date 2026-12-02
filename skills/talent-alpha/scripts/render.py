@@ -424,6 +424,7 @@ def cmd_reconcile(args):
     content = {
         "run": {
             "author": args.author,
+            "evaluation_date": as_of.isoformat(),
             "run_date": datetime.datetime.now(datetime.timezone.utc).strftime(
                 "%a, %d %b %Y %H:%M:%S GMT"
             ),

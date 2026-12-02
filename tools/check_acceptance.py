@@ -5,11 +5,13 @@ This checks their consistency, not the authenticity of remote execution.
 """
 
 import argparse
+import datetime
 import json
 import os
 import subprocess
 import sys
 import tempfile
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,6 +20,75 @@ SCRIPTS = ROOT / "skills/talent-alpha/scripts"
 
 def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def timestamp(value):
+    result = datetime.datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if result.utcoffset() != datetime.timedelta(0):
+        raise ValueError("build observations and history timestamps must use UTC")
+    return result
+
+
+def verify_dates(work, observed, card, state):
+    evaluation = datetime.date(2026, 9, 7)
+    if card["run"].get("evaluation_date") != evaluation.isoformat():
+        raise ValueError("card evaluation_date differs from the fixture")
+    expected_note = "WARN: 3d; funding news: 7d; ages as of 2026-09-07"
+    if card["run"]["window_note"] != expected_note:
+        raise ValueError("source windows and evaluation date differ from the fixture")
+    raw = {e["event_id"]: e for e in read(work / "fixtures/raw_events.json")}
+    for candidate in card["candidates"]:
+        published = raw[candidate["id"]]["published_at"]
+        day = datetime.datetime.fromisoformat(published.replace("Z", "+00:00")).date()
+        age = (evaluation - day).days
+        label = "today" if age == 0 else f"{age}d ago"
+        window = 7 if candidate["event_type"] == "funding_distress" else 3
+        if (
+            not 0 <= age <= window
+            or candidate["age_days"] != age
+            or candidate["event_age_label"] != label
+        ):
+            raise ValueError(f"incorrect event age/window: {candidate['id']}")
+    start = timestamp(observed["build_started_at"])
+    finish = timestamp(observed["build_finished_at"])
+    if finish < start:
+        raise ValueError("build observation interval is reversed")
+    # Engine timestamps have whole-second precision; observations may include fractions.
+    lower = start.replace(microsecond=0)
+    upper = finish.replace(microsecond=0)
+    generated = parsedate_to_datetime(card["run"]["run_date"])
+    recorded = timestamp(state["last_run_at"])
+    if (
+        generated.utcoffset() != datetime.timedelta(0)
+        or not lower <= generated <= recorded <= upper
+    ):
+        raise ValueError(
+            "generated/history timestamps fall outside observed build interval"
+        )
+    initial = read(work / "fixtures/talent-alpha-state.json")["seen_events"]
+    for candidate in card["candidates"]:
+        if candidate["id"] not in initial:
+            seen = timestamp(state["seen_events"][candidate["id"]]["first_seen_at"])
+            if not lower <= seen <= upper:
+                raise ValueError(
+                    "new history timestamp falls outside observed build interval"
+                )
+    cutoff = recorded - datetime.timedelta(days=30)
+    for event_id, entry in initial.items():
+        old = timestamp(entry["first_seen_at"]) < cutoff
+        if (event_id in state["seen_events"]) == old:
+            raise ValueError(
+                "history pruning must use actual processing time, not evaluation date"
+            )
+    html = (work / "run/overnight_card.html").read_text(encoding="utf-8")
+    if (
+        "Generated" not in html
+        or card["run"]["run_date"] not in html
+        or expected_note not in html
+    ):
+        raise ValueError(
+            "HTML must label generation time and evaluation date separately"
+        )
 
 
 def verify(work):
@@ -47,6 +118,7 @@ def verify(work):
     ids = {c["id"] for c in card["candidates"]}
     if not ids or not ids <= set(state["seen_events"]):
         raise ValueError("shown and held IDs must be recorded in history")
+    verify_dates(work, observed, card, state)
 
     def command(script, *args):
         result = subprocess.run(
@@ -74,6 +146,25 @@ def verify(work):
     # Re-run the actual dedupe, not a claimed count. Do not mutate the saved history.
     before = (work / "talent-alpha-state.json").read_bytes()
     with tempfile.TemporaryDirectory(prefix="repeat-", dir=work) as folder:
+        expected_html = Path(folder) / "expected.html"
+        command(
+            "render.py",
+            "render",
+            "--template",
+            ROOT
+            / "skills/talent-alpha/references/templates/overnight_card.template.html",
+            "--content",
+            run / "content.json",
+            "--out",
+            expected_html,
+            "--strict",
+        )
+        if expected_html.read_text(encoding="utf-8") != (
+            run / "overnight_card.html"
+        ).read_text(encoding="utf-8"):
+            raise ValueError(
+                "HTML differs from deterministic rendering of the checked card"
+            )
         repeated = Path(folder) / "events.json"
         command(
             "state.py",

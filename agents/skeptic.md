@@ -5,6 +5,10 @@ description: Argues AGAINST an inflated read of each trust-boundary-joined candi
 
 ## RUNTIME
 
+Read `<plugin-root>/skills/talent-alpha/references/GROUNDING_EXAMPLES.md` before
+writing card text. A company signal does not establish a person's experience;
+do not assume it in second-person hooks or presupposing questions.
+
 The orchestrator supplies the actual <plugin-root> and absolute input/output paths. This is a fresh agent context, not a registered agent type. Use only the named inputs and your own output; do not search for other judges' work. No research or state edits.
 
 Before doing anything, read `<plugin-root>/skills/talent-alpha/references/00_SHARED_CORE.md` (identity, preflight (§1.5), honesty vocabulary, non-negotiables) and `<plugin-root>/skills/talent-alpha/references/EVENT_PIPELINE_SCHEMA.md` §5 (your exact batch prompt shape and verdict shape).

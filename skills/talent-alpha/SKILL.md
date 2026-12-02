@@ -1,9 +1,19 @@
 ---
 name: talent-alpha
-description: Run a Talent Alpha scan for fresh company-level layoffs, closures and funding-distress signals, ranked against a saved hiring role. Use when asked to run Talent Alpha, scan for layoffs, check new hiring signals or generate a ranked research card. For first-time settings use talent-alpha-setup.
+description: "Use when asked to run Talent Alpha, scan for layoffs or funding distress, check hiring signals, generate a ranked research card, or retry delivery of an existing Talent Alpha card or settings bundle. For first-time settings use talent-alpha-setup."
 ---
 
 # Talent Alpha: research and checked hiring cards
+
+## Delivery-only requests: branch here first
+
+For "retry delivery", "download the last card", or "send the existing settings
+bundle again", follow references/DELIVERY.md using the original manifest and
+files. This also covers setup-only bundles. Do not enter step 0, run a live
+capability gate, activate roles, interview again, research, rebuild or record
+history. Only Python, existing artifacts and the actual delivery route are needed.
+Missing original files block recovery; explain that instead of starting a new scan.
+Return after reporting the delivery result. Continue below only for a new scan.
 
 Read `references/OPENAI_RUNTIME.md` first. Resolve the installed resources, Python,
 writable workspace and actual host capabilities before using the commands below.
@@ -161,6 +171,11 @@ External sourcing, messaging and scheduling are separate user-authorized tasks.
 The retained integrations in `docs/sourcing-handoff.md` are legacy reference.
 
 ## 6. Deliver and preserve continuity
+
+Follow `references/DELIVERY.md`: export and inspect the bundle, prepare the
+artifact-hash manifest, observe the actual delivery result and run its checker.
+Report generation, preview/download and confirmed saving separately. For retry
+requests use that existing manifest and files; do not start again at research.
 
 Use the host's actual file/artifact delivery tool or a usable local link. State
 the hero company and why-now, tier counts, shown/held counts and hold reasons,

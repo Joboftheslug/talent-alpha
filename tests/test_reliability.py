@@ -706,7 +706,7 @@ def test_scanner_functions_are_labelled_inferred_through_to_the_card(batch):
     result = build(batch)
     assert result.returncode == 0, result.stdout + result.stderr
     card = (batch / "card.html").read_text(encoding="utf-8")
-    assert "Job titles are inferred from the signal, not named by the source." in card
+    assert "Title chips name only functions or teams stated by the source." in card
     for brief in ("agents/advocate.md", "agents/skeptic.md", "agents/critic.md"):
         assert "`inferred_functions`" in (ROOT / brief).read_text(encoding="utf-8")
 

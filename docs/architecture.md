@@ -17,6 +17,7 @@ and deliver files. They do not rewrite scoring or HTML.
 | Card grounding checks | scripts/validate_card.py |
 | Capability/storage check | scripts/runtime.py |
 | Settings/history transfer | scripts/continuity.py |
+| Delivery artifact hashes and observed status | scripts/delivery.py |
 | Portable archive validation | tools/package_plugin.py |
 | Frozen host acceptance | evals/card-accuracy/prompt.md and tools/check_acceptance.py |
 
@@ -36,6 +37,15 @@ The checked builder verifies both verdicts, content and HTML before recording
 shown/held IDs. A failed validation does not update history. File delivery happens
 after build: a transfer failure does not undo a successful local card/history.
 Preserve artifacts for retry and report that distinction.
+
+Delivery manifests identify immutable local card/settings bytes. The read-only
+checker reports observed preview/download/saving separately and blocks retries
+when those bytes change. It never invokes research or updates event history.
+Host observations are not authenticated by the local checker.
+
+New cards include evaluation_date for source ages/windows. The existing run_date
+is the actual UTC build timestamp, labelled Generated. History timestamps and
+30-day pruning retain processing-time semantics; old saved card schemas still render.
 
 ## Continuity
 

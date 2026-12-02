@@ -40,6 +40,11 @@ Critics receive the one verdict under review, its producer brief, trusted inputs
 
 ## Persistence and delivery
 
+Read DELIVERY.md in this directory for artifact hashes, observed delivery status
+and retries. A local file, a working preview and confirmed saved settings are
+separate outcomes. Missing file-service authentication does not invalidate a
+checked card, and it must not trigger another research run.
+
 Keep profiles, targets, state and output outside the installed package and out of Git. Never overlap jobs using the same paths. For multiple roles, save the active profile bytes before switching, process roles sequentially, and restore those bytes in a finally/cleanup step, including when a later role fails.
 
 A stable Codex working folder can be reused. ChatGPT files are not assumed to persist across chats. For session storage, export settings and history after setup and after a checked run:
@@ -57,3 +62,12 @@ Show its organization and roles, confirm the intended target, then restore into 
 The tool rejects mismatched identity, extra files, escaping paths, invalid state and existing destinations. Paths to state outside a working folder cannot be transferred; explain that limitation rather than reading unrelated files. Export is explicit manual continuity, not automatic cross-chat storage.
 
 Provide a real link or preview to the checked HTML plus an inline summary. If delivery fails after the local build, preserve the card and history, report the delivery failure and retry that artifact. Do not mark another research run successful to conceal failed delivery.
+
+## Evaluation and processing dates
+
+RUN_DATE / --as-of controls event ages and source windows. New cards expose it as
+evaluation_date and display it in "ages as of". The header labelled Generated
+uses the actual UTC build time (the legacy run_date field). History first_seen_at,
+last_run_at and 30-day pruning also use actual processing time. A historical
+fixture is not a frozen host clock. Record build_started_at and build_finished_at
+from the actual UTC clock immediately around the checked build for acceptance.

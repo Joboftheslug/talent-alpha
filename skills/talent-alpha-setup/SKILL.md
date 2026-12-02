@@ -5,6 +5,10 @@ description: "Use when setting up Talent Alpha, adding or changing hiring target
 
 # Talent Alpha setup
 
+If asked only to retry delivery of already saved settings, use
+../talent-alpha/references/DELIVERY.md with the existing manifest and export and
+return. Do not re-enter setup, change roles or require research capabilities.
+
 Read [the OpenAI execution guide](../talent-alpha/references/OPENAI_RUNTIME.md), then resolve the plugin root and Python. Read <plugin-root>/PROFILE-SPEC.md and the [targeting playbook](../talent-alpha/references/03_TARGETING_PLAYBOOK.md).
 
 Use the host's user-input tool when available, otherwise ordinary conversation. Accept a pasted job description. Keep optional unknowns empty and preserve existing shared fields and other kits.
@@ -122,6 +126,11 @@ reported setup errors; do not call an invalid export a finished setup.
 
 
 ## 7. Finish and preserve continuity
+
+Follow ../talent-alpha/references/DELIVERY.md with a settings-only manifest. Check
+the export, actual download route and saving confirmation separately. Missing
+file-service authentication means partial delivery, not a failed saved setup or
+permission to promise cross-chat storage. Retain the export for a delivery-only retry.
 
 State the active organization, role and where settings were saved. For session storage, export the confirmed settings using continuity.py and deliver the bundle. Explain whether the next session can reuse the folder or must restore that bundle. Do not claim persistence that has not been tested.
 
