@@ -44,3 +44,5 @@ authority from mandatory quality checks.
 - Local full suite: 238 passed, 1 Windows symlink-permission skip in 77.82s. Ruff lint/format, legacy export consistency, SVG parsing and dependency audit passed. Audit used a workspace cache because the default user cache was not writable.
 - Independent review: no blocking findings; live GitHub rules and required checks must be verified before merge.
 - GitHub Actions enabled; its prior disabled-fork banner is gone. Ruleset setup and remote CI follow.
+- Repository renamed to Joboftheslug/talent-alpha-openai and About description updated. Owner-controlled merges ruleset 28587847 is active on the default branch, with repository-admin bypass restricted to pull requests.
+- GitHub showed no workflow runs after the branch update and PR reopen despite an enabled workflow, valid pull_request trigger and mergeable PR. Add push checks for codex/** development branches to test the reviewed branch directly; retain the existing PR and main triggers and read-only token permissions. Remote results must pass before merge.
