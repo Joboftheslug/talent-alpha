@@ -1,7 +1,7 @@
 module: talent-alpha
-description: A nightly or on-demand scan of layoff/WARN notices and funding-distress news that scores each signal against your open role and emails or renders one ranked card: who just became reachable, why now, your outreach hook and your edge. A fast scanner shortlists, then two independent judges (Advocate and Skeptic) argue each candidate, so no single model grades its own work. Ships as a standalone n8n workflow and as this Cowork/Claude Code plugin. Installs from onepromptman/talent-alpha.
-version: 1.5.0
-stages: [pull, dedupe, shortlist, judge, reconcile, render]
+description: OpenAI-focused company-level recruiting research for ChatGPT and Codex, with independent judgments, checked cards and portable settings/history. The original n8n workflows remain legacy reference.
+version: 2.0.0
+stages: [capabilities, pull, dedupe, shortlist, join, judge, critic, checked-build, deliver]
 
 tiers:
   Filed: a government WARN Act filing (source_name "WARN Firehose"); highest confidence, dated, official, employer-attributed
@@ -19,4 +19,4 @@ evals:
     - python -m pytest -q
   cases: evals
   post_run:
-    card-accuracy: python skills/talent-alpha/scripts/validate_card.py check --card {workspace}/out/card.content.json --pull {workspace}/fixtures --max-shown 10
+    card-accuracy: python tools/check_acceptance.py --workspace {workspace}

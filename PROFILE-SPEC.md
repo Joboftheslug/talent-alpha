@@ -55,8 +55,10 @@ values contain no added provenance suffix.
 
 For a partial setup, put `setup_incomplete: <first missing section>` directly
 under the kit heading. Remove it only after the required inputs are supplied.
-The state path is relative to the working folder unless absolute. Reuse the
-same working folder and state path across runs.
+Keep the state path relative and inside the working folder. Reuse the same
+folder and state path across runs. The engine can still read legacy absolute paths,
+but this portable workflow and continuity export require an in-workspace path.
+Migrate an external history explicitly before using it here; never silently reset it.
 
 `max_shown` caps the cards shown; sharp judge disagreement is held whatever the
 count. Source-ID dedupe does not merge different articles about the

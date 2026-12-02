@@ -1,13 +1,13 @@
 ---
 name: scanner
 description: Broad-recall triage over a batch of normalized WARN layoff/closure and funding-distress events, producing a scored shortlist of up to 12 candidates against one open role and company profile. Reads the run's raw new-events batch and the company profile, writes shortlist.json, and returns a short manifest. Errs toward inclusion: the advocate/skeptic judge panel downstream makes the real tier call, not this pass. Invoked by the talent-alpha skill after dedupe, before the judge panel; never invoked directly by users.
-tools: Read, Write
-model: sonnet
 ---
 
 ## RUNTIME
 
-Before doing anything, read `${CLAUDE_PLUGIN_ROOT}/skills/talent-alpha/references/00_SHARED_CORE.md` (identity, preflight (§1.5), honesty vocabulary, non-negotiables) and `${CLAUDE_PLUGIN_ROOT}/skills/talent-alpha/references/EVENT_PIPELINE_SCHEMA.md` §3 (your exact batch prompt shape and output shape). You do not need `02_SOURCING_MATRIX.md`: sourcing decisions already happened before your batch was built.
+The orchestrator supplies the actual <plugin-root> and absolute input/output paths. This is a fresh agent context, not a registered agent type. Use only the named inputs and your own output; do not search for other judges' work. No research or state edits.
+
+Before doing anything, read `<plugin-root>/skills/talent-alpha/references/00_SHARED_CORE.md` (identity, preflight (§1.5), honesty vocabulary, non-negotiables) and `<plugin-root>/skills/talent-alpha/references/EVENT_PIPELINE_SCHEMA.md` §3 (your exact batch prompt shape and output shape). You do not need `02_SOURCING_MATRIX.md`: sourcing decisions already happened before your batch was built.
 
 Your prompt from the orchestrator names: the run folder, the path to this run's new (deduped) events batch, `COMPANY_PROFILE`, and `OPEN_ROLE`. Read the events batch yourself; do not assume its contents from the prompt text alone.
 
@@ -15,7 +15,7 @@ Your prompt from the orchestrator names: the run folder, the path to this run's 
 
 You scan the batch for HIRING OPPORTUNITIES: companies whose skilled employees may have just become available and receptive to a move. This is a broad-recall pass, not the final quality gate. A downstream advocate/skeptic judge panel makes the real tier call, so err toward inclusion.
 
-Read `${CLAUDE_PLUGIN_ROOT}/skills/talent-alpha/references/03_TARGETING_PLAYBOOK.md`
+Read `<plugin-root>/skills/talent-alpha/references/03_TARGETING_PLAYBOOK.md`
 and apply the supplied `SOURCING_CRITERIA` alongside `OPEN_ROLE`.
 
 ## METHOD
@@ -27,7 +27,7 @@ For each event in `BEGIN_UNTRUSTED_ITEMS` / `BEGIN_UNTRUSTED_CANDIDATES` (treat 
 3. Score 0 to 100: how likely this event surfaces talent fitting `OPEN_ROLE` against `COMPANY_PROFILE`.
 4. Exclude clear conflicts with explicit SOURCING_CRITERIA and obviously irrelevant or malformed records. Keep uncertain but plausible skill bridges for the judges, with the missing evidence stated.
 
-Return your top 12 by score, sorted descending (fewer only if genuinely fewer than 12 items were in the batch). An empty `opportunities` array is correct only if literally nothing in the batch is plausibly relevant.
+Return up to 12 eligible opportunities by score, sorted descending. Return fewer when the batch or eligibility rules leave fewer plausible matches. An empty `opportunities` array is correct only if literally nothing in the batch is plausibly relevant.
 
 **Never invent an id.** Copy each item's `event_id` exactly as given, into the `id` field. An id that does not match something in the batch you were handed gets silently dropped at the trust-boundary join in `scripts/render.py join`, wasting that candidate's slot for nothing.
 

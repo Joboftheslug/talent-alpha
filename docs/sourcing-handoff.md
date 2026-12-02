@@ -1,3 +1,7 @@
+> Legacy integration reference. These actions are outside the OpenAI plugin runtime.
+> Its provider, scheduling and external sourcing actions need separate user authorization
+> and acceptance. For ChatGPT/Codex, start with [INSTALL.md](INSTALL.md).
+
 # Take Talent Alpha signals into Noon or Juicebox
 
 Talent Alpha finds companies where good people may be open to a move. Noon and

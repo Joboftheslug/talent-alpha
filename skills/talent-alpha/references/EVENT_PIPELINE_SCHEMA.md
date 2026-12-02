@@ -88,7 +88,7 @@ Top 12 by score, sorted descending. `id` must copy the raw event's `event_id`
 exactly (the trust-boundary join in `scripts/render.py join` drops any id not
 present in `raw_events.json`).
 
-## 4. In-session WebSearch queries (replace both n8n feeds; no paid key)
+## 4. In-session native web search queries (replace both n8n feeds; no paid key)
 
 **Funding distress** (replaces the Perplexity node):
 
@@ -100,7 +100,7 @@ roundups, trackers, or archive pages -- only single-company news stories.
 ```
 
 **WARN Act layoffs** (replaces the WARN Firehose HTTP call; see
-`02_SOURCING_MATRIX.md` for why WebFetch cannot substitute directly):
+`02_SOURCING_MATRIX.md` for why page fetching cannot substitute directly):
 
 ```
 WARN Act notice OR layoff filing, <target industries>, <target states or

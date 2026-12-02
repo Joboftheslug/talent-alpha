@@ -1,3 +1,7 @@
+> Legacy integration reference. The workflow code is outside the OpenAI plugin archive.
+> Its provider, scheduling and external sourcing actions need separate user authorization
+> and acceptance. For ChatGPT/Codex, start with [INSTALL.md](INSTALL.md).
+
 # Setup - Talent Alpha (n8n)
 
 This integration preview needs an n8n workspace and the accounts below. Complete
